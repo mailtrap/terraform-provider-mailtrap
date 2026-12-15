@@ -74,7 +74,7 @@ To exercise the provider locally without publishing, use a [development override
 
 ### Integration tests
 
-The `integration/` module wires every resource and data source together and is exercised end-to-end against the real Mailtrap API with the [native test framework](https://developer.hashicorp.com/terraform/language/tests) (`terraform test` / `tofu test`). CI runs the suite with both Terraform and OpenTofu against a dedicated test account — on pushes to `main` and same-repo pull requests (after the fast checks pass), plus nightly and on manual dispatch; see `.github/workflows/integration.yml` and the `integration` job in `.github/workflows/ci.yml`.
+The `integration/` module wires every resource and data source together and is exercised end-to-end against the real Mailtrap API with the [native test framework](https://developer.hashicorp.com/terraform/language/tests) (`terraform test` / `tofu test`). CI runs the suite with both Terraform and OpenTofu against a dedicated test account — on pushes to `main` and same-repo pull requests (after the fast checks pass), and on manual dispatch; see `.github/workflows/integration.yml` and the `integration` job in `.github/workflows/ci.yml`.
 
 To run it locally you need a Mailtrap API token with admin access to a **test** account — the suite creates and destroys real resources:
 
