@@ -1,9 +1,6 @@
 name: Integration
 
 on:
-  schedule:
-    # Nightly, to catch Mailtrap API drift even when nothing is committed.
-    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       environment:
@@ -21,9 +18,9 @@ permissions:
   contents: read
 
 # The tests create real resources in a shared Mailtrap test account —
-# never let two workflow runs overlap. This only guards schedule/dispatch
-# runs: for workflow_call, GitHub ignores the called workflow's concurrency,
-# so ci.yml sets the same group on its caller job.
+# never let two workflow runs overlap. This only guards dispatch runs: for
+# workflow_call, GitHub ignores the called workflow's concurrency, so ci.yml
+# sets the same group on its caller job.
 concurrency:
   group: integration
   cancel-in-progress: false
@@ -34,8 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     # MAILTRAP_API_TOKEN is an environment secret, not a repo secret: the
     # shared test account is only reachable through this environment's
-    # protection rules. `inputs` is empty on schedule and workflow_call runs,
-    # hence the fallback.
+    # protection rules. `inputs` is empty on workflow_call runs, hence the
+    # fallback.
     environment: ${{ inputs.environment || 'integration' }}
     strategy:
       fail-fast: false
